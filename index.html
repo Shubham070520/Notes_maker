@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineer Checklist</title>
+<meta name="claude:search" content="A study checklist of every topic needed to work as an AI engineer in India, grouped into 19 sections from LLM basics to RAG, agents, evaluation, LLMOps and interview prep. Tick topics off as you learn them and watch section and overall progress bars fill. Each topic shows its priority and the chapter of the study notes that covers it. Similar to a syllabus tracker or learning roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+/* Layout: one reading column; sticky filter bar; sections as collapsible checklists with their own progress bars. */
+:root {
+  --bg: #F3F4F1;
+  --surface: #FFFFFF;
+  --ink: #1A1E23;
+  --muted: #5D6570;
+  --line: #DCDFD8;
+  --accent: #1D5E8C;
+  --accent-soft: #E3EEF6;
+  --m-fg: #A3261B; --m-bg: #FCEBE8;
+  --i-fg: #8A5300; --i-bg: #FDF1DA;
+  --n-fg: #535A60; --n-bg: #ECEEEA;
+  --k-fg: #1C6E41; --k-bg: #E3F2E9;
+  --done: #1C6E41;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #191D22; --ink: #E6E8EB; --muted: #98A1AB; --line: #2A3038;
+    --accent: #72B2DE; --accent-soft: #1B2B38;
+    --m-fg: #F2958A; --m-bg: #3A1F1C; --i-fg: #F0C070; --i-bg: #352915;
+    --n-fg: #AEB5BC; --n-bg: #262B31; --k-fg: #7DD3A0; --k-bg: #17301F; --done: #7DD3A0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #191D22; --ink: #E6E8EB; --muted: #98A1AB; --line: #2A3038;
+  --accent: #72B2DE; --accent-soft: #1B2B38;
+  --m-fg: #F2958A; --m-bg: #3A1F1C; --i-fg: #F0C070; --i-bg: #352915;
+  --n-fg: #AEB5BC; --n-bg: #262B31; --k-fg: #7DD3A0; --k-bg: #17301F; --done: #7DD3A0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.top { padding: 36px 0 20px; display: grid; gap: 14px; }
+h1 { font: 800 clamp(30px, 6vw, 44px)/1.05 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.stat .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.stat .v { font: 800 26px/1 var(--display); font-variant-numeric: tabular-nums; }
+.stat .v small { font: 500 13px var(--mono); color: var(--muted); margin-left: 4px; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .25s ease; }
+.bar.m > i { background: var(--m-fg); }
+.bar.full > i { background: var(--done); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 13px var(--body); color: var(--muted); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+input[type="search"] { flex: 1 1 180px; min-width: 0; font: 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.btn { font: 500 13px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.status { font: 12px var(--mono); color: var(--muted); width: 100%; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { display: grid; gap: 12px; margin-top: 14px; }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sec.complete { border-color: color-mix(in srgb, var(--done) 45%, var(--line)); }
+.sec-h { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; text-align: left; background: transparent; border: 0; color: inherit; padding: 14px 16px; cursor: pointer; font: inherit; }
+.num { font: 500 13px var(--mono); color: var(--muted); grid-row: span 2; align-self: start; padding-top: 3px; }
+.sec-t { font: 600 18px/1.25 var(--display); margin: 0; }
+.sec-r { font: 12px var(--mono); color: var(--muted); grid-column: 2; }
+.sec-c { font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; grid-row: 1; grid-column: 3; white-space: nowrap; }
+.sec-h .bar { grid-column: 2 / 4; margin-top: 6px; }
+.chev { grid-column: 3; grid-row: 2; justify-self: end; color: var(--muted); font-size: 12px; transition: transform .2s; }
+.sec-h[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+ul.items { list-style: none; margin: 0; padding: 0 8px 8px; border-top: 1px solid var(--line); }
+ul.items[hidden] { display: none; }
+li.it { border-bottom: 1px solid var(--line); }
+li.it:last-child { border-bottom: 0; }
+li.it label { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 10px; align-items: start; padding: 10px 8px; cursor: pointer; border-radius: 8px; }
+li.it label:hover { background: var(--bg); }
+li.it input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--done); cursor: pointer; }
+.it-t { min-width: 0; overflow-wrap: anywhere; }
+.it-r { grid-column: 2; font: 12px var(--mono); color: var(--muted); }
+li.it.done .it-t { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.chip { font: 600 11px/1 var(--body); letter-spacing: .02em; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+.chip.m { color: var(--m-fg); background: var(--m-bg); }
+.chip.i { color: var(--i-fg); background: var(--i-bg); }
+.chip.n { color: var(--n-fg); background: var(--n-bg); }
+.chip.k { color: var(--k-fg); background: var(--k-bg); }
+.empty { text-align: center; color: var(--muted); padding: 32px 16px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; max-width: 62ch; }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats .stat:first-child { grid-column: 1 / -1; }
+  li.it label { grid-template-columns: 22px minmax(0, 1fr); }
+  li.it .chip { grid-column: 2; justify-self: start; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script id="state" type="application/json">null</script>
+<script id="app-js">
+(function () {
+  var HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>AI Engineer Checklist</title>\n<meta name="claude:search" content="A study checklist of every topic needed to work as an AI engineer in India, grouped into 19 sections from LLM basics to RAG, agents, evaluation, LLMOps and interview prep. Tick topics off as you learn them and watch section and overall progress bars fill. Each topic shows its priority and the chapter of the study notes that covers it. Similar to a syllabus tracker or learning roadmap.">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">\n';
+  var SC = 'script';
+
+  var PRI = {
+    m: 'Must-know',
+    i: 'Important',
+    n: 'Good to know',
+    k: 'From backend work'
+  };
+
+  // [topic, priority, optional reference]
+  var S = [
+    { t: 'Foundations and vocabulary', r: 'Notes ch. 1–3 · Masterbook ch. 1', items: [
+      ['AI vs ML vs deep learning vs GenAI vs foundation models vs LLMs', 'm', 'Notes 1.1'],
+      ['How AI evolved: rules → ML → deep learning → transformers → agents', 'm', 'Notes 1.2–1.3'],
+      ['GenAI job roles: AI engineer, ML engineer, data scientist, LLMOps, research engineer', 'm', 'Notes 2.2'],
+      ['Where AI systems fail: hallucination, bias, outdated knowledge', 'm', 'Notes 2.5'],
+      ['Core terms: tokens, context window, fine-tuning, RAG, agentic AI, latency, AGI', 'm', 'AI Terms.pdf · Notes ch. 3'],
+      ['Voice AI terms: VAD, STT, TTS, S2S', 'i', 'AI Terms.pdf']
+    ]},
+    { t: 'Python for AI', r: 'Notes ch. 4–8', items: [
+      ['Python basics: data types, functions, OOP', 'k', 'Notes ch. 4–5'],
+      ['async/await, type hints, Pydantic', 'k'],
+      ['Virtual environments and packaging: pip, uv, poetry', 'k'],
+      ['pytest, logging, config management', 'k'],
+      ['NumPy: arrays, shape, indexing, broadcasting, vector maths', 'm', 'Notes ch. 6'],
+      ['pandas: DataFrames, selecting, filtering, missing data', 'm', 'Notes 7.1–7.4'],
+      ['pandas: groupby, merge, apply', 'm', 'Notes 7.5'],
+      ['Matplotlib and Seaborn basics', 'i', 'Notes ch. 8'],
+      ['Jupyter notebooks', 'i']
+    ]},
+    { t: 'Maths you actually need', r: 'Notes ch. 9–10, 17.1 · Masterbook ch. 3', items: [
+      ['Vectors, matrices and the dot product', 'i', 'Masterbook 3.2'],
+      ['Cosine similarity', 'm', 'Masterbook 3.3'],
+      ['Probability basics and conditional probability', 'i', 'Masterbook 3.1'],
+      ['Softmax and probability distributions', 'i'],
+      ['Gradients and the chain rule (intuition only)', 'i', 'Notes 17.1'],
+      ['Descriptive statistics: mean, median, variance, standard deviation', 'i', 'Notes 9.2–9.3'],
+      ['Shapes of data: normal, skewed and uniform distributions', 'i', 'Notes 9.4'],
+      ['Sampling, hypothesis testing, p-values', 'n', 'Notes 10.1–10.3'],
+      ['A/B testing', 'i', 'Notes ch. 10']
+    ]},
+    { t: 'Classical machine learning', r: 'Notes ch. 11–16 · Masterbook ch. 2', items: [
+      ['Supervised, unsupervised, self-supervised and reinforcement learning', 'i', 'Masterbook 2.2'],
+      ['Generative vs discriminative models', 'i', 'Masterbook 2.1'],
+      ['The ML workflow: problem → data → train → evaluate → deploy', 'i', 'Notes 11.4'],
+      ['Train, validation and test splits', 'i', 'Notes 12.1'],
+      ['Overfitting, underfitting and the bias–variance trade-off', 'm', 'Notes 12.2–12.3'],
+      ['Data leakage', 'i', 'Notes 12.4'],
+      ['Feature scaling and encoding', 'i', 'Notes 12.5–12.6'],
+      ['Cross-validation and hyperparameter tuning', 'i', 'Notes 12.7'],
+      ['Linear regression, cost function, gradient descent', 'i', 'Notes 13.1–13.3'],
+      ['Regression metrics: MAE, MSE, RMSE, R²', 'i', 'Notes 13.4'],
+      ['Regularisation: Ridge and Lasso', 'n', 'Notes 13.5'],
+      ['Logistic regression', 'i', 'Notes 14.1'],
+      ['Confusion matrix, precision, recall, F1, ROC-AUC', 'm', 'Notes 14.2'],
+      ['Naive Bayes, KNN, SVM', 'n', 'Notes 14.3–14.5'],
+      ['Decision trees', 'i', 'Notes 15.1'],
+      ['Random forest, gradient boosting, XGBoost / LightGBM', 'i', 'Notes 15.2'],
+      ['K-means, hierarchical clustering, DBSCAN', 'n', 'Notes 16.1–16.3'],
+      ['Dimensionality reduction: PCA, t-SNE, UMAP', 'n', 'Notes 16.4'],
+      ['scikit-learn workflow', 'i']
+    ]},
+    { t: 'Deep learning', r: 'Notes ch. 17–18 · Masterbook ch. 2', items: [
+      ['Neurons, layers, activation functions', 'i', 'Notes 17.2'],
+      ['Loss functions', 'i', 'Masterbook 2.3'],
+      ['Backpropagation', 'i', 'Notes 17.3 · Masterbook 2.5'],
+      ['Optimizers: SGD, Adam, learning rate', 'i', 'Masterbook 2.4'],
+      ['Training fixes: vanishing gradients, dropout, batch norm', 'n', 'Notes 17.4'],
+      ['PyTorch: tensors, autograd, a training loop', 'i', 'Notes 17.5'],
+      ['CNNs for images', 'n', 'Notes 18.2'],
+      ['RNNs and LSTMs for sequences', 'n', 'Notes 18.3'],
+      ['Classic NLP: bag-of-words, TF-IDF', 'i', 'Notes 18.4'],
+      ['Word2Vec and GloVe', 'n', 'Notes 18.4'],
+      ['Why transformers replaced RNNs', 'm', 'Notes 18.5']
+    ]},
+    { t: 'How LLMs work', r: 'Notes ch. 19–22 · Masterbook ch. 5–8', items: [
+      ['Text preprocessing for LLMs', 'i', 'Notes 19.1'],
+      ['Tokenization: BPE and subword tokens', 'm', 'Notes 19.2'],
+      ['Embeddings', 'm', 'Notes 19.3'],
+      ['Token vs embedding vs weight vs retrieved document', 'm', 'Notes 19.4'],
+      ['Next-token prediction', 'm', 'Notes 20.1'],
+      ['The context window', 'm', 'Notes 20.2'],
+      ['Pretraining → instruction tuning → chat model', 'm', 'Notes 20.3'],
+      ['What "7B" means: parameters and memory sizing', 'm', 'Notes 20.4'],
+      ['Why fluent output can be wrong (hallucination)', 'm', 'Notes 20.5'],
+      ['Queries, keys and values', 'm', 'Notes 21.2'],
+      ['Scaled dot-product attention', 'm', 'Notes 21.3'],
+      ['Multi-head attention', 'm', 'Notes 21.4'],
+      ['The causal mask', 'i', 'Notes 21.5'],
+      ['Residual connections, layer norm, feed-forward layers', 'i', 'Notes 21.6'],
+      ['Encoder-only, decoder-only and encoder-decoder models', 'm', 'Notes 21.7'],
+      ['Positional encoding and RoPE', 'n', 'Notes 21.8 · Masterbook 8.2'],
+      ['Grouped-query attention, Mixture of Experts, FlashAttention', 'n', 'Masterbook 8.3–8.4'],
+      ['Generative families: autoregressive, VAE, GAN, diffusion', 'i', 'Notes ch. 22 · Masterbook ch. 4']
+    ]},
+    { t: 'Training and adapting models', r: 'Notes ch. 23 · Masterbook ch. 9–12', items: [
+      ['The model-training lifecycle', 'i', 'Notes 23.1'],
+      ['Training data: quality, deduplication, licensing', 'i', 'Notes 23.2'],
+      ['Supervised fine-tuning (SFT)', 'm', 'Notes 23.3'],
+      ['RLHF and DPO', 'm', 'Notes 23.3'],
+      ['LoRA', 'm', 'Notes 23.4 · Masterbook 11.1'],
+      ['QLoRA and adapters (PEFT)', 'm', 'Masterbook 11.2'],
+      ['Quantization: INT8/INT4, GGUF, AWQ, GPTQ', 'm', 'Masterbook 11.3'],
+      ['Knowledge distillation', 'i', 'Masterbook 11.4'],
+      ['Prompting vs RAG vs fine-tuning vs training from scratch', 'm', 'Notes 23.5 · Masterbook 12.1–12.2'],
+      ['What fine-tuning can and cannot reliably do', 'm', 'Masterbook 12.3'],
+      ['Hands-on: Hugging Face Transformers, PEFT, TRL, Unsloth', 'n']
+    ]},
+    { t: 'Inference', r: 'Notes ch. 24 · Masterbook ch. 13', items: [
+      ['Logits, softmax and log-probabilities', 'm', 'Notes 24.1'],
+      ['Temperature, top-k, top-p', 'm', 'Notes 24.2'],
+      ['Repetition penalty, stop sequences, max tokens', 'm', 'Notes 24.3'],
+      ['Prefill vs decode and the KV cache', 'm', 'Notes 24.4'],
+      ['Latency vs throughput, batching, streaming', 'm', 'Notes 24.5'],
+      ['Serving open models: vLLM, TGI, Ollama, llama.cpp', 'i', 'Not in your PDFs'],
+      ['GPU/VRAM sizing, CPU vs GPU inference', 'i']
+    ]},
+    { t: 'Prompt engineering', r: 'Notes ch. 25 · Masterbook ch. 14 · 529-page deck', items: [
+      ['Anatomy of a good prompt: role, task, context, constraints, format', 'm', 'Notes 25.2'],
+      ['System prompts and message roles', 'm', 'Notes 25.3'],
+      ['Zero-shot and few-shot prompting', 'm', 'Notes 25.4 · Deck module 2'],
+      ['Chain-of-thought and self-consistency', 'm', 'Notes 25.4'],
+      ['ReAct, Tree-of-Thought, prompt chaining', 'i', 'Notes 25.5 · Deck module 3'],
+      ['Structured output: JSON mode, schemas, Pydantic validation', 'm', 'Notes 25.6'],
+      ['Tool / function calling', 'm', 'Notes 25.7'],
+      ['Long-context limits ("lost in the middle")', 'm', 'Notes 25.8'],
+      ['Prompt iteration and versioning', 'm', 'Notes 25.9'],
+      ['Prompting for coding, data analysis and automation', 'i', 'Notes 25.10 · Deck module 4']
+    ]},
+    { t: 'Embeddings, search and RAG', r: 'Notes ch. 26–29 · Masterbook ch. 15–19', items: [
+      ['How embedding models work (OpenAI, Cohere, BGE, E5, sentence-transformers)', 'm', 'Notes 26.1'],
+      ['Similarity metrics: cosine, dot product, Euclidean', 'm', 'Notes 26.2'],
+      ['Approximate nearest-neighbour search: HNSW, IVF, product quantization', 'm', 'Notes 26.3'],
+      ['What a vector database does and does not do', 'm', 'Notes 26.4'],
+      ['Vector stores: pgvector, Chroma, FAISS', 'm'],
+      ['Vector stores: Pinecone, Qdrant, Weaviate, Milvus', 'i'],
+      ['Lexical vs semantic search: BM25 vs embeddings', 'm', 'Notes 27.1'],
+      ['Hybrid search and reciprocal rank fusion', 'm', 'Notes 27.2'],
+      ['Reranking with cross-encoders', 'm', 'Notes 27.3'],
+      ['Keeping the index fresh', 'i', 'Notes 27.4'],
+      ['What RAG is and what it does not fix', 'm', 'Notes 28.1'],
+      ['Parsing PDFs, HTML and tables; OCR', 'm', 'Notes 28.3'],
+      ['Chunking strategies and chunk-size trade-offs', 'm', 'Notes 28.3 · Masterbook 17.3'],
+      ['Metadata, embedding and indexing', 'm', 'Notes 28.3'],
+      ['Query rewriting, HyDE, multi-query', 'i', 'Notes 28.4'],
+      ['Retrieve → rerank → assemble context → generate → cite sources', 'm', 'Notes 28.4'],
+      ['Build a minimal runnable RAG', 'm', 'Notes 28.6'],
+      ['Access control in RAG', 'm', 'Notes 29.1'],
+      ['Stale and conflicting sources', 'i', 'Notes 29.2'],
+      ['Teaching the system to say "I don\'t know"', 'm', 'Notes 29.3'],
+      ['Prompt injection in retrieved text', 'm', 'Notes 29.4'],
+      ['Simple vs hybrid vs agentic RAG', 'm', 'Notes 29.5'],
+      ['GraphRAG', 'n'],
+      ['RAG evaluation: faithfulness, context precision and recall (RAGAS)', 'm']
+    ]},
+    { t: 'Agents and workflows', r: 'Notes ch. 30 · Masterbook ch. 20–21', items: [
+      ['Chatbot vs tool-using assistant vs workflow vs agent', 'm', 'Notes 30.1'],
+      ['Tool design: schemas, descriptions, error handling', 'm', 'Notes 30.2'],
+      ['Planning, the ReAct loop and reflection', 'm', 'Notes 30.3'],
+      ['State and memory: short-term and long-term', 'm', 'Notes 30.4'],
+      ['Retries, timeouts, budgets and stopping conditions', 'm', 'Notes 30.5'],
+      ['Human-in-the-loop approval', 'm', 'Notes 30.6 · Masterbook 21.2'],
+      ['When a simple workflow beats an agent', 'm', 'Notes 30.7'],
+      ['Multi-agent systems: orchestrator–worker, handoffs', 'i', 'Notes 30.8'],
+      ['Evaluating agents', 'i', 'Notes 30.9'],
+      ['MCP (Model Context Protocol): build a server and a client', 'm', 'Not in your PDFs'],
+      ['Agent-to-agent (A2A) protocols', 'n']
+    ]},
+    { t: 'Frameworks and SDKs', r: 'Mostly not in your PDFs · Notes 30.10', items: [
+      ['OpenAI SDK', 'm'],
+      ['Anthropic (Claude) SDK', 'm'],
+      ['Google Gemini SDK', 'i'],
+      ['LangChain: chains, retrievers, LCEL', 'm'],
+      ['LangGraph: stateful agents', 'm'],
+      ['LlamaIndex', 'i'],
+      ['CrewAI and AutoGen', 'n'],
+      ['Claude Agent SDK, OpenAI Agents SDK, Pydantic AI', 'n'],
+      ['DSPy', 'n'],
+      ['Hugging Face Hub: models, datasets, Spaces', 'i'],
+      ['Cloud LLM services: Azure OpenAI, AWS Bedrock, Google Vertex AI', 'i']
+    ]},
+    { t: 'Multimodal AI', r: 'Notes ch. 31 · Masterbook ch. 22', items: [
+      ['How modalities fit together', 'i', 'Notes 31.1'],
+      ['Diffusion and image generation', 'i', 'Notes 31.2'],
+      ['Vision-language models: image Q&A', 'i', 'Notes 31.3'],
+      ['Document and invoice extraction with vision models', 'i', 'Notes 35.5'],
+      ['Speech-to-text (Whisper)', 'i', 'Notes 31.4'],
+      ['Text-to-speech, VAD and voice agents', 'i', 'Notes 31.4'],
+      ['Video generation basics', 'n'],
+      ['Evaluation, latency and safety by modality', 'n', 'Notes 31.5']
+    ]},
+    { t: 'Evaluation', r: 'Notes ch. 32 · Masterbook ch. 23', items: [
+      ['The evaluation loop', 'm', 'Notes 32.1'],
+      ['Building a golden eval set', 'm', 'Notes 32.2'],
+      ['Metrics: accuracy, faithfulness, relevance, groundedness', 'm', 'Notes 32.3'],
+      ['BLEU/ROUGE and why they are weak for LLM apps', 'i', 'Notes 32.3'],
+      ['LLM-as-judge vs human evaluation', 'm', 'Notes 32.4'],
+      ['Regression tests for prompts, and A/B tests', 'm', 'Notes 32.5'],
+      ['Diagnosing failures: retrieval problem or generation problem?', 'm', 'Notes 32.6'],
+      ['Eval tools: RAGAS, DeepEval, promptfoo', 'i'],
+      ['Tracing tools: LangSmith, Langfuse, Arize Phoenix', 'i']
+    ]},
+    { t: 'Safety, security and compliance', r: 'Notes ch. 33 · Masterbook ch. 24', items: [
+      ['Prompt injection: direct and indirect', 'm', 'Notes 33.1'],
+      ['Jailbreaks', 'm'],
+      ['Guardrails: input/output filtering (NeMo Guardrails, Guardrails AI)', 'm'],
+      ['PII detection and masking', 'm', 'Notes 33.2'],
+      ['Harmful outputs, bias and moderation', 'i', 'Notes 33.3'],
+      ['OWASP Top 10 for LLM applications', 'i'],
+      ['India\'s DPDP Act 2023 basics', 'i', 'Not in your PDFs']
+    ]},
+    { t: 'Production and LLMOps', r: 'Notes ch. 34 · Masterbook ch. 25', items: [
+      ['FastAPI async endpoints', 'k'],
+      ['Streaming responses with SSE / WebSockets', 'k'],
+      ['Background tasks, Redis, Celery and queues', 'k'],
+      ['PostgreSQL', 'k'],
+      ['Docker', 'k'],
+      ['Kubernetes basics', 'i'],
+      ['One cloud platform: AWS, Azure or GCP', 'm'],
+      ['From MLOps to LLMOps', 'i', 'Notes 34.1'],
+      ['Monitoring and tracing: tokens, latency, cost', 'm', 'Notes 34.2'],
+      ['Exact and semantic caching', 'm', 'Notes 34.3'],
+      ['Fallbacks, model routing, rate limits, retries', 'm', 'Notes 34.3'],
+      ['LLM gateways: LiteLLM, Portkey', 'i'],
+      ['Cost per request and cost optimization', 'm', 'Notes 34.5'],
+      ['Model updates, version pinning, vendor lock-in', 'm', 'Notes 34.4'],
+      ['Deployment options: API vs self-hosted vs serverless GPU', 'm', 'Notes 34.6'],
+      ['An end-to-end production architecture', 'm', 'Notes 34.7'],
+      ['CI/CD with evaluation gates', 'i'],
+      ['MLflow, experiment tracking, model registry', 'n']
+    ]},
+    { t: 'GenAI system design', r: 'Notes ch. 36–37 · Masterbook ch. 27–28', items: [
+      ['The 8-step GenAI design framework', 'm', 'Notes 36.1'],
+      ['Back-of-the-envelope estimates', 'm', 'Notes 36.2'],
+      ['Design: company knowledge-base chatbot', 'm', 'Notes 37.1'],
+      ['Design: support assistant for thousands of users', 'm', 'Notes 37.2'],
+      ['Design: invoice-processing pipeline', 'm', 'Notes 37.3'],
+      ['Design: semantic search for a product catalogue', 'm', 'Notes 37.4'],
+      ['Design: internal LLM gateway for many teams', 'm', 'Notes 37.5'],
+      ['Design: meeting assistant that transcribes and summarises', 'm', 'Notes 37.6']
+    ]},
+    { t: 'India-specific extras', r: 'Not in your PDFs', items: [
+      ['Indic-language AI: Sarvam AI, AI4Bharat (IndicTrans, IndicBERT), Bhashini', 'i'],
+      ['Hinglish and code-mixed text handling', 'i'],
+      ['Multilingual embeddings', 'i'],
+      ['DSA round: LeetCode easy–medium', 'm'],
+      ['SQL round', 'm'],
+      ['Python coding round', 'm'],
+      ['ML / GenAI theory round', 'm'],
+      ['GenAI system design round (mock practice)', 'm'],
+      ['Project deep-dive round', 'm']
+    ]},
+    { t: 'Portfolio and job prep', r: 'Notes ch. 35, 38–39 · Masterbook ch. 26, 29–38', items: [
+      ['Project: document Q&A with citations (RAG)', 'm', 'Notes 35.2'],
+      ['Project: agent with tools and human approval', 'm', 'Notes 35.4'],
+      ['Project: multimodal document extractor', 'i', 'Notes 35.5'],
+      ['Project: voice or Indic-language bot', 'i'],
+      ['GitHub README with architecture diagram, eval report and live demo', 'm', 'Notes 35.1'],
+      ['Resume pitched as Backend → AI Engineer', 'm'],
+      ['Question bank: beginner', 'm', 'Masterbook ch. 29'],
+      ['Question bank: intermediate', 'm', 'Masterbook ch. 30'],
+      ['Question bank: advanced', 'i', 'Masterbook ch. 31'],
+      ['Scenario rounds: debugging, trade-offs, RAG or fine-tuning?', 'm', 'Masterbook ch. 32'],
+      ['Three mock interviews', 'm', 'Masterbook ch. 37 · Notes 39.3'],
+      ['Final readiness checklist', 'm', 'Masterbook ch. 38 · Notes 39.5']
+    ]}
+  ];
+
+  function id(si, j) { return 's' + si + '-' + j; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var state = null;
+  try { state = JSON.parse(document.getElementById('state').textContent); } catch (e) { state = null; }
+  if (!state || typeof state.done !== 'object' || !state.done) {
+    state = { v: 1, done: {} };
+    S.forEach(function (s, si) { s.items.forEach(function (it, j) { if (it[1] === 'k') state.done[id(si, j)] = 1; }); });
+  }
+
+  var ui = { filter: 'all', q: '', closed: {} };
+  try { var u = JSON.parse(lsGet('aiec-ui') || 'null'); if (u) { ui.filter = u.filter || 'all'; ui.closed = u.closed || {}; } } catch (e) {}
+  function saveUi() { lsSet('aiec-ui', JSON.stringify({ filter: ui.filter, closed: ui.closed })); }
+
+  var mode = 'pending', art = null, timer = null, statusText = '';
+
+  // ---------- build shell ----------
+  var root = document.getElementById('root');
+  root.innerHTML =
+    '<div class="wrap">' +
+    '<header class="top">' +
+      '<h1>AI Engineer Checklist</h1>' +
+      '<p class="lede">Every topic for an AI engineer role in India, in study order, with the chapter in your notes that covers it. <b>Notes</b> = AI Engineering – The Complete Notes, <b>Masterbook</b> = GenAI LLM Interview Masterbook.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><span class="k">Overall</span><span class="v" id="st-all"></span><div class="bar" id="bar-all"><i></i></div></div>' +
+        '<div class="stat"><span class="k">Must-know</span><span class="v" id="st-m"></span><div class="bar m" id="bar-m"><i></i></div></div>' +
+        '<div class="stat"><span class="k">Sections done</span><span class="v" id="st-sec"></span><div class="bar" id="bar-sec"><i></i></div></div>' +
+      '</div>' +
+      '<div class="legend"><span class="chip m">Must-know</span><span class="chip i">Important</span><span class="chip n">Good to know</span><span class="chip k">From backend work</span><span>Backend topics start ticked. Untick any you are unsure of.</span></div>' +
+    '</header>' +
+    '<div class="toolbar">' +
+      '<div class="seg" role="group" aria-label="Show">' +
+        '<button type="button" id="f-all" data-f="all">All</button>' +
+        '<button type="button" id="f-m" data-f="m">Must-know</button>' +
+        '<button type="button" id="f-todo" data-f="todo">Still to do</button>' +
+      '</div>' +
+      '<input type="search" id="q" placeholder="Search topics, e.g. LoRA" aria-label="Search topics">' +
+      '<button type="button" class="btn" id="toggle-all">Collapse all</button>' +
+      '<div class="status" id="status" aria-live="polite"></div>' +
+    '</div>' +
+    '<main id="list"></main>' +
+    '<footer>Priorities reflect what Indian AI engineer job posts usually test. If you are short on time, skip most of Classical ML and Deep learning and focus on the must-know topics from How LLMs work onward.</footer>' +
+    '</div>';
+
+  var list = document.getElementById('list');
+  var secEls = [];
+
+  function buildList() {
+    list.textContent = '';
+    secEls = [];
+    S.forEach(function (s, si) {
+      var sec = document.createElement('section');
+      sec.className = 'sec';
+      var h = document.createElement('button');
+      h.type = 'button';
+      h.className = 'sec-h';
+      h.id = 'sec-h-' + si;
+      h.setAttribute('aria-controls', 'sec-b-' + si);
+      var num = document.createElement('span'); num.className = 'num'; num.textContent = (si + 1 < 10 ? '0' : '') + (si + 1);
+      var t = document.createElement('h2'); t.className = 'sec-t'; t.textContent = s.t;
+      var c = document.createElement('span'); c.className = 'sec-c';
+      var r = document.createElement('span'); r.className = 'sec-r'; r.textContent = s.r;
+      var chev = document.createElement('span'); chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); chev.textContent = '▼';
+      var bar = document.createElement('div'); bar.className = 'bar'; bar.appendChild(document.createElement('i'));
+      h.appendChild(num); h.appendChild(t); h.appendChild(c); h.appendChild(r); h.appendChild(chev); h.appendChild(bar);
+      var ul = document.createElement('ul'); ul.className = 'items'; ul.id = 'sec-b-' + si;
+      var rows = [];
+      s.items.forEach(function (it, j) {
+        var key = id(si, j);
+        var li = document.createElement('li'); li.className = 'it';
+        var lab = document.createElement('label');
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'cb-' + key; cb.dataset.key = key;
+        var tx = document.createElement('span'); tx.className = 'it-t'; tx.textContent = it[0];
+        var chip = document.createElement('span'); chip.className = 'chip ' + it[1]; chip.textContent = PRI[it[1]];
+        lab.appendChild(cb); lab.appendChild(tx); lab.appendChild(chip);
+        if (it[2]) { var rf = document.createElement('span'); rf.className = 'it-r'; rf.textContent = it[2]; lab.appendChild(rf); }
+        li.appendChild(lab); ul.appendChild(li);
+        rows.push({ key: key, li: li, cb: cb, pri: it[1], text: (it[0] + ' ' + (it[2] || '')).toLowerCase() });
+      });
+      h.addEventListener('click', function () {
+        var open = h.getAttribute('aria-expanded') === 'true';
+        if (open) ui.closed[si] = 1; else delete ui.closed[si];
+        saveUi(); applyOpen();
+      });
+      sec.appendChild(h); sec.appendChild(ul);
+      list.appendChild(sec);
+      secEls.push({ sec: sec, h: h, ul: ul, c: c, bar: bar, rows: rows, title: s.t.toLowerCase() });
+    });
+    var empty = document.createElement('p'); empty.className = 'empty'; empty.id = 'empty'; empty.hidden = true;
+    empty.textContent = 'No topics match. Clear the search or pick another filter.';
+    list.appendChild(empty);
+  }
+
+  function applyOpen() {
+    var searching = ui.q.length > 0;
+    secEls.forEach(function (e, si) {
+      var open = searching || !ui.closed[si];
+      e.h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      e.ul.hidden = !open;
+    });
+    var anyOpen = secEls.some(function (e, si) { return !ui.closed[si]; });
+    document.getElementById('toggle-all').textContent = anyOpen ? 'Collapse all' : 'Expand all';
+  }
+
+  function applyFilter() {
+    var q = ui.q;
+    var shown = 0;
+    secEls.forEach(function (e) {
+      var secMatch = q && e.title.indexOf(q) !== -1;
+      var vis = 0;
+      e.rows.forEach(function (r) {
+        var ok = true;
+        if (ui.filter === 'm') ok = r.pri === 'm';
+        else if (ui.filter === 'todo') ok = !state.done[r.key] || r.cb === document.activeElement;
+        if (ok && q && !secMatch) ok = r.text.indexOf(q) !== -1;
+        r.li.hidden = !ok;
+        if (ok) vis++;
+      });
+      e.sec.hidden = vis === 0;
+      shown += vis;
+    });
+    document.getElementById('empty').hidden = shown !== 0;
+    ['all', 'm', 'todo'].forEach(function (f) {
+      document.getElementById('f-' + f).setAttribute('aria-pressed', ui.filter === f ? 'true' : 'false');
+    });
+  }
+
+  function setBar(el, done, total) {
+    var p = total ? Math.round(done / total * 100) : 0;
+    el.firstChild.style.width = p + '%';
+    el.classList.toggle('full', total > 0 && done === total);
+  }
+
+  function updateCounts() {
+    var all = 0, allDone = 0, m = 0, mDone = 0, secDone = 0;
+    secEls.forEach(function (e) {
+      var d = 0;
+      e.rows.forEach(function (r) {
+        var on = !!state.done[r.key];
+        r.cb.checked = on;
+        r.li.classList.toggle('done', on);
+        if (on) d++;
+        all++; if (on) allDone++;
+        if (r.pri === 'm') { m++; if (on) mDone++; }
+      });
+      e.c.textContent = d + '/' + e.rows.length;
+      setBar(e.bar, d, e.rows.length);
+      e.sec.classList.toggle('complete', d === e.rows.length);
+      if (d === e.rows.length) secDone++;
+    });
+    var pct = all ? Math.round(allDone / all * 100) : 0;
+    document.getElementById('st-all').innerHTML = pct + '%<small>' + allDone + '/' + all + '</small>';
+    document.getElementById('st-m').innerHTML = mDone + '<small>/ ' + m + '</small>';
+    document.getElementById('st-sec').innerHTML = secDone + '<small>/ ' + secEls.length + '</small>';
+    setBar(document.getElementById('bar-all'), allDone, all);
+    setBar(document.getElementById('bar-m'), mDone, m);
+    setBar(document.getElementById('bar-sec'), secDone, secEls.length);
+  }
+
+  function setStatus(t) { statusText = t; document.getElementById('status').textContent = t; }
+  function modeStatus() {
+    if (mode === 'shared') setStatus('Progress is saved to this page.');
+    else if (mode === 'local') setStatus('Progress is saved in this browser only.');
+    else if (mode === 'readonly') setStatus('View only: your ticks are saved in this browser only.');
+  }
+
+  function buildDoc() {
+    var css = document.getElementById('css').textContent;
+    var app = document.getElementById('app-js').textContent;
+    var json = JSON.stringify({ v: 1, done: state.done }).replace(/</g, '\\u003c');
+    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + HEAD +
+      '<style id="css">' + css + '</style>\n</head>\n<body>\n<div id="root"></div>\n' +
+      '<' + SC + ' id="state" type="application/json">' + json + '</' + SC + '>\n' +
+      '<' + SC + ' id="app-js">' + app + '</' + SC + '>\n</body>\n</html>\n';
+  }
+
+  async function flush() {
+    timer = null;
+    if (mode !== 'shared' || !art) return;
+    setStatus('Saving…');
+    try { sessionStorage.setItem('aiec-scroll', String(window.scrollY)); } catch (e) {}
+    try {
+      await art.publish(buildDoc());
+      setStatus('Saved.');
+    } catch (err) {
+      var code = String((err && (err.code || err.name || err.message)) || '');
+      if (/conflict/i.test(code)) return;
+      if (/not_granted|not_writer/i.test(code)) { mode = 'readonly'; modeStatus(); return; }
+      setStatus('Could not save that change. Tick the box again to retry.');
+    }
+  }
+
+  function onToggle(key, on) {
+    if (on) state.done[key] = 1; else delete state.done[key];
+    updateCounts();
+    lsSet('aiec-done', JSON.stringify(state.done));
+    if (mode === 'shared') {
+      setStatus('Unsaved changes…');
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(flush, 1500);
+    }
+  }
+
+  buildList();
+
+  list.addEventListener('change', function (ev) {
+    var cb = ev.target;
+    if (cb && cb.dataset && cb.dataset.key) onToggle(cb.dataset.key, cb.checked);
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { ui.filter = b.dataset.f; saveUi(); applyFilter(); });
+  });
+  var qEl = document.getElementById('q');
+  qEl.addEventListener('input', function () { ui.q = qEl.value.trim().toLowerCase(); applyOpen(); applyFilter(); });
+  document.getElementById('toggle-all').addEventListener('click', function () {
+    var anyOpen = secEls.some(function (e, si) { return !ui.closed[si]; });
+    ui.closed = {};
+    if (anyOpen) secEls.forEach(function (e, si) { ui.closed[si] = 1; });
+    saveUi(); applyOpen();
+  });
+
+  updateCounts(); applyOpen(); applyFilter();
+
+  try {
+    var sy = sessionStorage.getItem('aiec-scroll');
+    if (sy) { sessionStorage.removeItem('aiec-scroll'); window.scrollTo(0, parseInt(sy, 10) || 0); }
+  } catch (e) {}
+
+  (async function () {
+    try {
+      art = (window.claude && typeof window.claude.use === 'function') ? await window.claude.use('artifact') : null;
+    } catch (e) { art = null; }
+    if (art) {
+      mode = 'shared';
+    } else {
+      mode = 'local';
+      try { var l = JSON.parse(lsGet('aiec-done') || 'null'); if (l && typeof l === 'object') state.done = l; } catch (e) {}
+      updateCounts(); applyFilter();
+    }
+    modeStatus();
+  })();
+})();
+</script>
+</body>
+</html>
